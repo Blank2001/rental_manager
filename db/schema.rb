@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_08_16_211605) do
+ActiveRecord::Schema[8.1].define(version: 2026_08_27_194848) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -148,6 +148,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_08_16_211605) do
     t.json "cost", default: {}
     t.datetime "created_at", null: false
     t.bigint "customer_id"
+    t.json "offline_customer", default: {}
     t.string "res_type", default: "online"
     t.date "return_date"
     t.integer "return_location"

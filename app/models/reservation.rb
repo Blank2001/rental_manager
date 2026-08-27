@@ -7,10 +7,11 @@ class Reservation < ApplicationRecord
   
   attr_accessor :current_step
 
-  STEPS = %w[ dates collection return summary ].freeze
+  STEPS = %w[ dates offline_customer collection return summary ].freeze
   RESERVATION_TYPES = ["maintenance", "offline", "online"]
   ADMIN_RESERVATION_TYPES = ["maintenance", "offline"]
 
+  validate :offline_customer_complete?, if: -> { required_for_step?(:offline_customer) && self.res_type != "offline_customer" }
   validates :collection_location, presence: { message: "A location must be selected before continuing" }, if: -> { required_for_step?(:collection) && self.res_type != "maintenance" }
   validates :return_location, presence: { message: "A location must be selected before continuing" }, if: -> { required_for_step?(:return) && self.res_type != "maintenance" }
   validate :valid_dates?
@@ -39,6 +40,38 @@ class Reservation < ApplicationRecord
     end
     return total
   end
+
+  def offline_customer_complete?
+    customer = self.offline_customer
+
+    if customer.blank?
+      errors.add(:offline_customer, "is required")
+      return
+    end
+
+    customer_name = customer["name"]
+    contact_number = customer["contact_number"]
+    email = customer["email"]
+
+    errors.add(:base, "Name can't be blank") if customer_name.blank?
+    errors.add(:base, "Contact number can't be blank") if contact_number.blank?
+    errors.add(:base, "Email can't be blank") if email.blank?
+
+    return false if customer_name.blank? || contact_number.blank? || email.blank?
+
+    unless contact_number.match?(/\A\d{1,4}\d{6,14}\z/)
+      errors.add(:base, "Contact number must be a valid international phone number")
+      return false
+    end
+
+    unless email.match?(/\A[^@\s]+@[^@\s]+\.[^@\s]+\z/)
+      errors.add(:base, "Email must be a valid email address")
+      return false
+    end
+
+    return true
+  end
+
 
   def valid_dates? 
     if self.collection_date < Date.today && self.res_type == "online"

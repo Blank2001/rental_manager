@@ -1,8 +1,9 @@
 class Reservations::BuildController < ApplicationController
 	include Wicked::Wizard
+	before_action :set_reservation, only: %i[ show update ]
 	before_action :validate_viewer
 
-	steps :dates, :collection, :return, :summary #, :payment
+	steps :dates, :offline_customer, :collection, :return, :summary #, :payment
 
 	def show
 		@reservation = Reservation.friendly.find(params[:reservation_id])
@@ -14,17 +15,17 @@ class Reservations::BuildController < ApplicationController
 	end
 
 	def update
-		if Reservation.where(slug: params[:reservation_id]).count == 0
-			redirect_to root
-		else
-			@reservation = Reservation.friendly.find(params[:reservation_id])
-		end
 
 		@reservation.current_step = step.to_s
 
 		case step
 		when :dates
 			@reservation.update(reservation_dates_params)
+			if @reservation.res_type != 'offline'
+				skip_step
+			end
+		when :offline_customer
+			@reservation.update(reservation_offline_customer_params)
 		when :collection
 			if @reservation.res_type == 'maintenance'
 				skip_step
@@ -66,8 +67,19 @@ class Reservations::BuildController < ApplicationController
 	end
 
 	private
+	    def set_reservation
+	      if Reservation.where(slug: params[:reservation_id]).count == 0
+				redirect_to root
+			else
+				@reservation = Reservation.friendly.find(params[:reservation_id])
+			end
+	    end
 		def reservation_dates_params
 			params.require(:reservation).permit(:collection_date, :return_date, :res_type)
+		end
+
+		def reservation_offline_customer_params
+			params.require(:reservation).permit(offline_customer: [:name, :contact_number, :email])
 		end
 
 		def reservation_collection_params
