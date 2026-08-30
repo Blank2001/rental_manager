@@ -124,4 +124,8 @@ class Reservation < ApplicationRecord
       return 'muted'
     end
   end
+
+  def self.lock_days(vehicle_id)
+    where(vehicle_id: vehicle_id, status: ["reserved", "on-hire", "maintenance"]).pluck(:collection_date, :return_date).map { |start_date, end_date| [start_date.to_s, end_date.to_s] }
+  end
 end

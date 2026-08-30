@@ -73,13 +73,13 @@ class ApplicationController < ActionController::Base
   private
     def require_admin
       if current_admin.nil?
-        redirect_to new_admin_session_url(subdomain: "console")
+        redirect_to new_admin_session_url(subdomain: "console"), allow_other_host: true
       end
     end
     
     def require_renter
       if current_renter.nil?
-        redirect_to new_renter_session_url(subdomain: "admin")
+        redirect_to new_renter_session_url(subdomain: "admin"), allow_other_host: true
       end
     end
 end

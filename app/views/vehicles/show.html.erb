@@ -9,7 +9,7 @@
     <div class="container-xl">
       <div class="row">
         <% if request.referrer.present? && URI(request.referer).path != request.path %>
-          <span class="col-1">
+          <span class="col-3 col-md-2 col-lg-1">
             <%= link_to :back, class: "btn btn-md btn-pill btn-animate-icon btn-animate-icon-shake" do %>
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-left">
                 <path stroke="none" d="M0 0h24v24H0z" fill="none" />
@@ -19,7 +19,7 @@
             <% end %>
           </span>
         <% end %>
-        <h1 class="text-primary display-6 mt-0 mb-4 ms-4 col"><strong><%= @vehicle.year %> <%= @vehicle.brand %> <%= @vehicle.model %></strong></h1>
+        <h1 class="text-primary display-6 mt-0 mb-4 ms-4 col-auto"><strong><%= @vehicle.year %> <%= @vehicle.brand %> <%= @vehicle.model %></strong></h1>
         <span class="col text-end">
           <% if !current_renter.nil? %>
             <%= link_to vehicle_build_url(vehicle_id: @vehicle.slug, id: :basics), class: "btn btn-md btn-pill btn-info " do %>
@@ -45,11 +45,11 @@
         </span>
       </div>
       <div class="row g-3 mb-4">
-        <div class="col-md-7">
+        <div class="col-lg-7">
           <div class="card border-0 rounded-4 overflow-hidden h-100" style="min-height: 45vh; background-image: url(<%= @vehicle.photos.count > 0 ? @vehicle.photos.first.image_url : 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=500&auto=format&fit=crop&q=60' %>); background-size: cover; background-repeat: no-repeat; background-position: center;">
           </div>
         </div>
-        <div class="col-md-5">
+        <div class="col-lg-5">
           <div class="row g-3">
             <div class="col-6">
               <div class="card border-0 rounded-3" style="min-height: 22vh; background-image: url(<%= @vehicle.photos.count > 1 ? @vehicle.photos.second.image_url : 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=500&auto=format&fit=crop&q=60' %>); background-size: cover; background-repeat: no-repeat; background-position: center;"></div>
@@ -86,97 +86,91 @@
           </div>
         </div>
       </div>
-      <div class="row">
-        <div class="space-x">
-          <div class="col-7 row my-0 ms-4 pe-6" onclick="window.location.href = '<%= url_for(@vehicle.company) %>';">
-            <hr class="mt-4 mb-2">
-            <div class="avatar avatar-rounded avatar-xl my-2 mx-0<%= !@vehicle.company.logo.attached? ? ' bg-primary' : '' %> text-white col-2">
-              <% if !@vehicle.company.logo.attached? %>
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-building-skyscraper text-primary">
-                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                  <path d="M3 21l18 0" />
-                  <path d="M5 21v-14l8 -4v18" />
-                  <path d="M19 21v-10l-6 -4" />
-                  <path d="M9 9l0 .01" />
-                  <path d="M9 12l0 .01" />
-                  <path d="M9 15l0 .01" />
-                  <path d="M9 18l0 .01" />
-                </svg>
-              <% else %>
-                <%= image_tag(@vehicle.company.logo) %>
-              <% end %>
-            </div>
-            <div class="col mx-4 mt-4 mb-2">
-              <span class="text-muted">Rented by:</span>
-              <h1 class="text-primary fw-bold"><%= @vehicle.company.name %></h1>
-            </div>
-            <hr class="mt-2 mb-4">
-            <div class="space-y">
-              <div class="row">
-                <div class="space-x">
-                  <div class="col-md-6 row align-items-center">
-                    <span class="avatar avatar-rounded avatar-lg col-auto">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-manual-gearbox">
-                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                        <path d="M3 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
-                        <path d="M10 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
-                        <path d="M17 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
-                        <path d="M3 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
-                        <path d="M10 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
-                        <path d="M5 8l0 8" />
-                        <path d="M12 8l0 8" />
-                        <path d="M19 8v2a2 2 0 0 1 -2 2h-12" />
-                      </svg>
-                    </span>
-                    <h1 class="col-auto"><%= @vehicle.transmission_type %></h1>
-                  </div>
-                  <div class="col-md-6 row align-items-center">
-                    <span class="avatar avatar-rounded avatar-lg col-auto">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-gas-station">
-                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                        <path d="M14 11h1a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0v-7l-3 -3" />
-                        <path d="M4 20v-14a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v14" />
-                        <path d="M3 20l12 0" />
-                        <path d="M18 7v1a1 1 0 0 0 1 1h1" />
-                        <path d="M4 11l10 0" />
-                      </svg>
-                    </span>
-                    <h1 class="col-auto"><%= @vehicle.fuel_type %></h1>
-                  </div>
-                </div>
-              </div>
-              <div class="row">
-                <div class="space-x">
-                  <div class="col-md-6 row align-items-center">
-                    <span class="avatar avatar-rounded avatar-lg col-auto">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-car-door">
-                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                        <path d="M13 14h2" />
-                        <path d="M19 10h-16" />
-                        <path d="M6.7 3.45l-3.7 5.55v3.08a1 1 0 0 0 .85 1a6 6 0 0 1 5.15 5.92v1a1 1 0 0 0 1 1h8a1 1 0 0 0 1 -1v-16a1 1 0 0 0 -1 -1h-10.46a1 1 0 0 0 -.84 .45" />
-                      </svg>
-                    </span>
-                    <h1 class="col-auto"><%= @vehicle.doors %> Door</h1>
-                  </div>
-                  <div class="col-md-6 row align-items-center">
-                    <span class="avatar avatar-rounded avatar-lg col-auto">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-users">
-                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                        <path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
-                        <path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
-                        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                        <path d="M21 21v-2a4 4 0 0 0 -3 -3.85" />
-                      </svg>
-                    </span>
-                    <h1 class="col-auto"><%= @vehicle.seats %> Seats</h1>
-                  </div>
-                </div>
-              </div>
-            </div>            
+      <div class="row space-x">
+        <div class="col-lg-7 row my-0" onclick="window.location.href = '<%= url_for(@vehicle.company) %>';">
+          <hr class="mt-4 mb-2">
+          <div class="avatar avatar-rounded avatar-xl my-2 mx-0<%= !@vehicle.company.logo.attached? ? ' bg-primary' : '' %> text-white col-2">
+            <% if !@vehicle.company.logo.attached? %>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-building-skyscraper text-primary">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                <path d="M3 21l18 0" />
+                <path d="M5 21v-14l8 -4v18" />
+                <path d="M19 21v-10l-6 -4" />
+                <path d="M9 9l0 .01" />
+                <path d="M9 12l0 .01" />
+                <path d="M9 15l0 .01" />
+                <path d="M9 18l0 .01" />
+              </svg>
+            <% else %>
+              <%= image_tag(@vehicle.company.logo) %>
+            <% end %>
           </div>
-          <div class="col-5 mt-4">
-            <%= render template: 'reservations/build/dates', locals: { url: reservations_path } %>
+          <div class="col mx-4 mt-4 mb-2">
+            <span class="text-muted">Rented by:</span>
+            <h1 class="text-primary fw-bold"><%= @vehicle.company.name %></h1>
           </div>
+          <hr class="mt-2 mb-4">
+          <div class="space-y">
+            <div class="row space-x">
+              <div class="col-6 row align-items-center">
+                <span class="avatar avatar-rounded avatar-lg col-auto">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-manual-gearbox">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M3 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                    <path d="M10 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                    <path d="M17 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                    <path d="M3 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                    <path d="M10 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                    <path d="M5 8l0 8" />
+                    <path d="M12 8l0 8" />
+                    <path d="M19 8v2a2 2 0 0 1 -2 2h-12" />
+                  </svg>
+                </span>
+                <h1 class="col-auto"><%= @vehicle.transmission_type %></h1>
+              </div>
+              <div class="col-6 row align-items-center">
+                <span class="avatar avatar-rounded avatar-lg col-auto">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-gas-station">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M14 11h1a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0v-7l-3 -3" />
+                    <path d="M4 20v-14a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v14" />
+                    <path d="M3 20l12 0" />
+                    <path d="M18 7v1a1 1 0 0 0 1 1h1" />
+                    <path d="M4 11l10 0" />
+                  </svg>
+                </span>
+                <h1 class="col-auto"><%= @vehicle.fuel_type %></h1>
+              </div>
+            </div>
+            <div class="row space-x">
+              <div class="col-6 row align-items-center">
+                <span class="avatar avatar-rounded avatar-lg col-auto">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-car-door">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M13 14h2" />
+                    <path d="M19 10h-16" />
+                    <path d="M6.7 3.45l-3.7 5.55v3.08a1 1 0 0 0 .85 1a6 6 0 0 1 5.15 5.92v1a1 1 0 0 0 1 1h8a1 1 0 0 0 1 -1v-16a1 1 0 0 0 -1 -1h-10.46a1 1 0 0 0 -.84 .45" />
+                  </svg>
+                </span>
+                <h1 class="col-auto"><%= @vehicle.doors %> Door</h1>
+              </div>
+              <div class="col-6 row align-items-center">
+                <span class="avatar avatar-rounded avatar-lg col-auto">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-users">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+                    <path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                    <path d="M21 21v-2a4 4 0 0 0 -3 -3.85" />
+                  </svg>
+                </span>
+                <h1 class="col-auto"><%= @vehicle.seats %> Seats</h1>
+              </div>
+            </div>
+          </div>          
+        </div>
+        <div class="col-lg-5 mt-4">
+          <%= render template: 'reservations/build/dates', locals: { url: reservations_path } %>
         </div>
       </div>
       <% if @vehicle.photos.count > 0 %>
@@ -186,20 +180,18 @@
             <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
           </div>
           <div class="offcanvas-body mt-0">
-            <div class="row">
-              <div class="space-x">
-                <div class="col-4">
-                  <h3 class="display-6">All Images</h3>
-                </div>
-                <div class="col mt-2">
-                  <div class="space-y">
-                    <% @vehicle.photos.each do | photo | %>
-                      <div class="card border-0 rounded-3 overflow-hidden">
-                        <img src="<%= photo.image_url %>" class="img-fluid w-100" alt="Vehicle photo">
-                      </div>
-                    <% end %>
-                  </div>  
-                </div>
+            <div class="row space-x">
+              <div class="col-md-4">
+                <h3 class="display-6">All Images</h3>
+              </div>
+              <div class="col-md mt-2">
+                <div class="space-y">
+                  <% @vehicle.photos.each do | photo | %>
+                    <div class="card border-0 rounded-3 overflow-hidden">
+                      <img src="<%= photo.image_url %>" class="img-fluid w-100" alt="Vehicle photo">
+                    </div>
+                  <% end %>
+                </div>  
               </div>
             </div>
           </div>

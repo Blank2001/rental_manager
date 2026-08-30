@@ -72,8 +72,8 @@
             <% end %>
           </div>
         <% end %>
-        <div class="row row-cards space-x">
-          <% @company.vehicles.each do | vehicle |%>
+        <div class="row space-x">
+          <% @company.vehicles.where(published: true).each do | vehicle |%>
             <%= render "vehicles/vehicle", vehicle: vehicle %>
           <% end %>
         </div>

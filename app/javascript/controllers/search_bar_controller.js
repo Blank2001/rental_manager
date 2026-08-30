@@ -10,14 +10,15 @@ export default class extends Controller {
     if (!firstInput || !secondInput) return
 
     const todayMidnight = new Date()
+    const isMobile = window.innerWidth <= 768
     todayMidnight.setHours(0, 0, 0, 0)
     
     this.picker = new Litepicker({
       element: this.collectionWrapperTarget,
       elementEnd: this.returnWrapperTarget,
       singleMode: false,
-      numberOfMonths: 2,
-      numberOfColumns: 2,
+      numberOfMonths: isMobile ? 1 : 2,
+      numberOfColumns: isMobile ? 1 : 2,
       minDate: todayMidnight,
       tooltip: true,
       switchingMonths: true,

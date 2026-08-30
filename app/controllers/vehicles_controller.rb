@@ -1,6 +1,6 @@
 class VehiclesController < ApplicationController
   before_action :set_vehicle, only: %i[ show destroy photos add_photo reorder_photos publish hide ]
-  before_action :require_renter, except: %i[ destroy photos add_photo reorder_photos publish hide ]
+  before_action :require_renter, only: %i[ destroy photos add_photo reorder_photos publish hide ]
   before_action :validate_renter, only: %i[ destroy photos add_photo reorder_photos publish hide ]
   before_action :validate_published, only: %i[ show ]
 
@@ -13,6 +13,7 @@ class VehiclesController < ApplicationController
   def show
     if current_customer.nil?
       @reservation = Reservation.new(vehicle_id: @vehicle.id, collection_date: ((params[:search].nil? || params[:search][:collection_date].nil?) ? Date.today : params[:search][:collection_date]), return_date: ((params[:search].nil? || params[:search][:return_date].nil?) ? Date.today.next_day(@vehicle.minimum_days) : params[:search][:return_date]), res_type: "online")
+      @locked_days = Reservation.lock_days(@vehicle.id)
     elsif request.subdomain != "admin" || request.subdomain != "console"
       if params[:reservation_id].present?
         @reservation = Reservation.friendly.find(params[:reservation_id])
@@ -24,6 +25,7 @@ class VehiclesController < ApplicationController
       else
         @reservation = Reservation.new(customer_id: current_customer.id, vehicle_id: @vehicle.id, collection_date: (params[:search][:collection_date].nil? ? Date.today : params[:search][:collection_date]), return_date: (params[:search][:return_date].nil? ? Date.today.next_day(@vehicle.minimum_days) : params[:search][:return_date]))
       end
+      @locked_days = Reservation.lock_days(@vehicle.id)
     end
   end
 
